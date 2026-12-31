@@ -23,10 +23,11 @@ Chaque version `vMAJEUR.MINEUR.CORRECTIF` (même numéro pour le serveur, le pos
 - `pharmavoice-X.Y.Z.apk` : application Android ;
 - `derniere-version.json` : la fiche lue par `pharmavoice --update` (format : `format/derniere-version.schema.json`).
 
-La version marquée « Latest » est celle du canal **stable**. Une version marquée « Pre-release » est celle du canal
-**test**, installée d'abord dans une pharmacie pilote.
+La version marquée « Latest » est celle du canal **stable**. La version du canal **test**, installée d'abord dans une
+pharmacie pilote, est annoncée par la fiche de la release fixe `canal-test` ; ses fichiers sont dans sa release
+`vX.Y.Z`, marquée « Pre-release » jusqu'à son passage en stable.
 
 ## Sécurité
-Chaque fichier est signé. `pharmavoice --update` vérifie l'empreinte SHA-256 et la signature avec la clé publique
+Chaque fichier et la fiche elle-même (`derniere-version.json.minisig`) sont signés. `pharmavoice --update` vérifie l'empreinte SHA-256 et la signature avec la clé publique
 intégrée au programme, et refuse tout fichier qui ne correspond pas. On ne revient jamais à une version plus ancienne :
 en cas d'échec, l'ancienne version et la sauvegarde faite juste avant sont remises.
